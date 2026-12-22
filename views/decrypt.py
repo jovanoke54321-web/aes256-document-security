@@ -34,4 +34,3 @@ def show(user):
         st.download_button("Unduh file", data, file_name=r["original_name"])
     else:
         st.error("SHA-256 tidak cocok")
-    
