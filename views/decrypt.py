@@ -15,6 +15,9 @@ def show(user):
         return
     r = st.selectbox("Pilih file", rows,
                      format_func=lambda x: f"{x['original_name']} ({x['id'][:8]})")
+    st.info(f"Nama: {r['original_name']}  \n"
+            f"Ukuran: {r['original_size']} byte  \n"
+            f"Diunggah: {r['created_at']}")
     password = st.text_input("Password enkripsi", type="password")
     if not st.button("Dekripsi"):
         return
