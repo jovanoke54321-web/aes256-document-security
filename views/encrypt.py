@@ -14,8 +14,8 @@ def show(user):
     p2 = st.text_input("Ulangi password", type="password")
     if not st.button("Enkripsi"):
         return
-    if not f or f.size > 2 * 1024 * 1024:
-        st.error("Pilih file maksimal 2 MB")
+    if not f or f.size == 0 or f.size > 2 * 1024 * 1024:
+        st.error("Pilih file yang tidak kosong, maksimal 2 MB")
     elif len(p1) < 8 or p1 != p2:
         st.error("Password minimal 8 karakter dan harus sama")
     else:
@@ -33,3 +33,9 @@ def show(user):
         log(user["id"], "enkripsi", "berhasil", h["file_id"])
         st.success(f"Berhasil dalam {ms:.0f} ms, ukuran {f.size} byte")
         st.code("SHA-256: " + h["sha256"])
+
+        kiri, kanan = st.columns(2)
+        kiri.write("Sebelum enkripsi (64 byte awal)")
+        kiri.code(f.getvalue()[:64].hex(" "), wrap_lines=True)
+        kanan.write("Sesudah enkripsi (64 byte awal)")
+        kanan.code(h["ciphertext"][:64].hex(" "), wrap_lines=True)
