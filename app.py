@@ -69,8 +69,8 @@ with st.sidebar:
 
 ui.header()
 if user["role"] == "admin":
-    from views import dasbor
-    dasbor.show(user, st.session_state.menu)
+    from views import admin
+    admin.show(user, st.session_state.menu)
 elif st.session_state.menu == "Enkripsi":
     from views import encrypt
     encrypt.show(user)
